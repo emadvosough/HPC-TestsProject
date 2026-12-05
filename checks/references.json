@@ -1,0 +1,84 @@
+{
+  "aion:batch": {
+    "generic": {
+      "osu_latency": {
+        "same_numa": 2.3,
+        "cross_numa": 2.6,
+        "cross_socket": 3.2,
+        "inter_node": 3.9
+      },
+      "osu_bw": {
+        "same_numa": 12000,
+        "cross_numa": 11000,
+        "cross_socket": 9000,
+        "inter_node": 12000
+      }
+    },
+    "easybuild": {
+      "osu_latency": {
+        "same_numa": 2.3,
+        "cross_numa": 2.6,
+        "cross_socket": 3.2,
+        "inter_node": 3.9
+      },
+      "osu_bw": {
+        "same_numa": 12000,
+        "cross_numa": 11000,
+        "cross_socket": 9000,
+        "inter_node": 12000
+      }
+    },
+    "module": {
+      "osu_latency": {
+        "same_numa": 2.3,
+        "cross_numa": 2.6,
+        "cross_socket": 3.2,
+        "inter_node": 3.9
+      },
+      "osu_bw": {
+        "same_numa": 12000,
+        "cross_numa": 11000,
+        "cross_socket": 9000,
+        "inter_node": 12000
+      }
+    }
+  },
+  "iris:batch": {
+    "generic": {
+      "osu_latency": {
+        "same_numa": 2.0,
+        "cross_socket": 2.8,
+        "inter_node": 3.5
+      },
+      "osu_bw": {
+        "same_numa": 10000,
+        "cross_socket": 8000,
+        "inter_node": 11500
+      }
+    },
+    "easybuild": {
+      "osu_latency": {
+        "same_numa": 2.0,
+        "cross_socket": 2.8,
+        "inter_node": 3.5
+      },
+      "osu_bw": {
+        "same_numa": 10000,
+        "cross_socket": 8000,
+        "inter_node": 11500
+      }
+    },
+    "module": {
+      "osu_latency": {
+        "same_numa": 2.0,
+        "cross_socket": 2.8,
+        "inter_node": 3.5
+      },
+      "osu_bw": {
+        "same_numa": 10000,
+        "cross_socket": 8000,
+        "inter_node": 11500
+      }
+    }
+  }
+}
