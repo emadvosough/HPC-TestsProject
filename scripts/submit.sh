@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -l
 #SBATCH --job-name=osu-reframe
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -20,6 +20,8 @@ fi
 
 root=$OSU_ROOT
 lock="$root/runs/references.lock"
+module load env/testing/2025a
+module list
 source "${REFRAME_VENV:-$HOME/venvs/reframe}/bin/activate"
 cd "$root"
 mkdir -p "$root/runs"
