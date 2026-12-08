@@ -2,6 +2,7 @@ easyblock = 'ConfigureMake'
 
 name = 'OSU-Micro-Benchmarks'
 version = '7.5'
+versionsuffix = '-reframe'
 
 homepage = 'https://mvapich.cse.ohio-state.edu/benchmarks/'
 description = """OSU Micro-Benchmarks"""

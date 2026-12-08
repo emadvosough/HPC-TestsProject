@@ -80,7 +80,7 @@ class build_osu_easybuild(rfm.CompileOnlyRegressionTest):
     sourcesdir = 'easyconfigs'
     easybuild_module = variable(str, value='tools/EasyBuild')
     easyconfig = variable(str,
-                          value='OSU-Micro-Benchmarks-7.5-gompi-2025a.eb')
+                          value='OSU-Micro-Benchmarks-7.5-gompi-2025a-reframe.eb')
     osu_source = fixture(fetch_osu, scope='session')
 
     @run_after('init')
@@ -194,7 +194,7 @@ class OSUEasyBuildCheck(OSUBase):
     descr = 'OSU point-to-point benchmark built with EasyBuild'
     binary_source = 'easybuild'
     osu_module = variable(str,
-                          value='perf/OSU-Micro-Benchmarks/7.5-gompi-2025a')
+                          value='perf/OSU-Micro-Benchmarks/7.5-gompi-2025a-reframe')
     osu_binaries = fixture(build_osu_easybuild, scope='environment')
 
     @run_after('setup')

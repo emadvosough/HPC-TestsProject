@@ -7,7 +7,7 @@ locations in the system, using OSU Micro-Benchmarks 7.5 obtained in three ways:
 | Binary source | Test class | How the binary is obtained |
 |---|---|---|
 | `generic` | `OSUGenericCheck` | Compiled from source by `build_osu_generic` (Autotools, `toolchain/foss/2025a`) |
-| `easybuild` | `OSUEasyBuildCheck` | Built by `build_osu_easybuild` with EasyBuild from [checks/easyconfigs/OSU-Micro-Benchmarks-7.5-gompi-2025a.eb](checks/easyconfigs/OSU-Micro-Benchmarks-7.5-gompi-2025a.eb) |
+| `easybuild` | `OSUEasyBuildCheck` | Built by `build_osu_easybuild` with EasyBuild from [checks/easyconfigs/OSU-Micro-Benchmarks-7.5-gompi-2025a-reframe.eb](checks/easyconfigs/OSU-Micro-Benchmarks-7.5-gompi-2025a-reframe.eb), giving the module `perf/OSU-Micro-Benchmarks/7.5-gompi-2025a-reframe` (named differently from the prebuilt module, otherwise EasyBuild skips the build) |
 | `module` | `OSUModuleCheck` | Prebuilt module `perf/OSU-Micro-Benchmarks/7.5-gompi-2025a` from `env/testing/2025a` |
 
 Process placements (see [report/REPORT.md](report/REPORT.md) for the rationale):
