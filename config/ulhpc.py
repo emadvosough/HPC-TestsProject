@@ -45,6 +45,7 @@ site_configuration = {
                     'launcher': 'srun',
                     'access': ['--partition=batch', '--qos=normal',
                                '--constraint=skylake'],
+                    'env_vars': [['PMIX_MCA_gds', 'hash']],
                     'prepare_cmds': ['unset SLURM_TRES_PER_TASK SLURM_CPUS_PER_TASK'],
                     'environs': ['foss-2025a'],
                     'max_jobs': 8,

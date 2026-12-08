@@ -46,6 +46,11 @@ with `srun --cpu-bind=map_cpu:<list>` on exclusively allocated nodes
 | `cross_socket` | 0,64 | 0,1 | shared memory across the socket interconnect (xGMI on Aion, UPI on Iris) |
 | `inter_node` | core 0 of 2 nodes | core 0 of 2 nodes | InfiniBand network |
 
+On Iris, MPI start-up with the 2025a OpenMPI/PMIx crashed with a segmentation
+fault inside PMIx (`pmix_gds_shmem2_fetch`). The Iris partition therefore sets
+`PMIX_MCA_gds=hash`, which only changes how PMIx exchanges start-up data and
+has no effect on the measured communication.
+
 `cross_numa` is not generated for Iris because each Iris socket is a single NUMA
 domain; the scenario does not exist there.
 
