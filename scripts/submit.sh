@@ -3,7 +3,7 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --time=24:00:00
-set -uo pipefail
+set -o pipefail
 
 cluster=${1:?usage: $0 aion|iris [repetitions]}
 reps=${2:-5}
