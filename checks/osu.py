@@ -25,8 +25,8 @@ CPU_MAPS = {
         'inter_node': '0',
     },
     'iris': {
-        'same_numa': '0,1',
-        'cross_socket': '0,14',
+        'same_numa': '0,2',
+        'cross_socket': '0,1',
         'inter_node': '0',
     },
 }

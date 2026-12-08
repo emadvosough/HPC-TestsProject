@@ -29,8 +29,9 @@ are contiguous: NUMA *n* holds cores 16n..16n+15, socket 0 holds cores 0-63 and
 socket 1 cores 64-127. Nodes are connected with InfiniBand HDR100.
 
 **Iris** (regular Skylake node): 2 sockets x Intel Xeon Gold 6132 (14 cores
-each, 28 cores total), one NUMA domain per socket. Socket 0 holds cores 0-13
-and socket 1 cores 14-27. Nodes are connected with InfiniBand EDR.
+each, 28 cores total), one NUMA domain per socket. Core numbers alternate between the sockets:
+socket 0 holds the even cores 0, 2, ..., 26 and socket 1 the odd cores 1, 3,
+..., 27. Nodes are connected with InfiniBand EDR.
 
 ## 3. Test selection
 
@@ -40,9 +41,9 @@ with `srun --cpu-bind=map_cpu:<list>` on exclusively allocated nodes
 
 | Placement | Aion | Iris | Communication path |
 |---|---|---|---|
-| `same_numa` | 0,1 | 0,1 | shared memory, same memory controller, shared L3 |
+| `same_numa` | 0,1 | 0,2 | shared memory, same memory controller, shared L3 |
 | `cross_numa` | 0,16 | n/a | shared memory, different memory controller, same socket (Infinity Fabric within the package) |
-| `cross_socket` | 0,64 | 0,14 | shared memory across the socket interconnect (xGMI on Aion, UPI on Iris) |
+| `cross_socket` | 0,64 | 0,1 | shared memory across the socket interconnect (xGMI on Aion, UPI on Iris) |
 | `inter_node` | core 0 of 2 nodes | core 0 of 2 nodes | InfiniBand network |
 
 `cross_numa` is not generated for Iris because each Iris socket is a single NUMA

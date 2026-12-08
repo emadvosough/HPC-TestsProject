@@ -14,9 +14,9 @@ Process placements (see [report/REPORT.md](report/REPORT.md) for the rationale):
 
 | Placement | Aion cores | Iris cores |
 |---|---|---|
-| `same_numa` | 0,1 | 0,1 |
+| `same_numa` | 0,1 | 0,2 |
 | `cross_numa` (same socket) | 0,16 | not applicable |
-| `cross_socket` | 0,64 | 0,14 |
+| `cross_socket` | 0,64 | 0,1 |
 | `inter_node` | core 0 on two nodes | core 0 on two nodes |
 
 All tests use the `foss-2025a` programming environment
