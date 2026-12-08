@@ -2,82 +2,82 @@
   "aion:batch": {
     "generic": {
       "osu_latency": {
-        "same_numa": 2.3,
-        "cross_numa": 2.6,
-        "cross_socket": 3.2,
-        "inter_node": 3.9
+        "same_numa": 0.59,
+        "cross_numa": 2.33,
+        "cross_socket": 3.78,
+        "inter_node": 4.33
       },
       "osu_bw": {
-        "same_numa": 12000,
-        "cross_numa": 11000,
-        "cross_socket": 9000,
-        "inter_node": 12000
+        "same_numa": 14607.93,
+        "cross_numa": 12097.3,
+        "cross_socket": 9506.88,
+        "inter_node": 12326.7
       }
     },
     "easybuild": {
       "osu_latency": {
-        "same_numa": 2.3,
-        "cross_numa": 2.6,
-        "cross_socket": 3.2,
-        "inter_node": 3.9
+        "same_numa": 0.58,
+        "cross_numa": 2.32,
+        "cross_socket": 3.79,
+        "inter_node": 4.34
       },
       "osu_bw": {
-        "same_numa": 12000,
-        "cross_numa": 11000,
-        "cross_socket": 9000,
-        "inter_node": 12000
+        "same_numa": 14747.18,
+        "cross_numa": 12086.21,
+        "cross_socket": 9431.64,
+        "inter_node": 12326.04
       }
     },
     "module": {
       "osu_latency": {
-        "same_numa": 2.3,
-        "cross_numa": 2.6,
-        "cross_socket": 3.2,
-        "inter_node": 3.9
+        "same_numa": 0.58,
+        "cross_numa": 2.32,
+        "cross_socket": 3.78,
+        "inter_node": 4.34
       },
       "osu_bw": {
-        "same_numa": 12000,
-        "cross_numa": 11000,
-        "cross_socket": 9000,
-        "inter_node": 12000
+        "same_numa": 14741.75,
+        "cross_numa": 12033.78,
+        "cross_socket": 9478.78,
+        "inter_node": 12325.8
       }
     }
   },
   "iris:batch": {
     "generic": {
       "osu_latency": {
-        "same_numa": 2.0,
-        "cross_socket": 2.8,
-        "inter_node": 3.5
+        "same_numa": 1.93,
+        "cross_socket": 3.78,
+        "inter_node": 4.63
       },
       "osu_bw": {
-        "same_numa": 10000,
-        "cross_socket": 8000,
-        "inter_node": 11500
+        "same_numa": 20126.9,
+        "cross_socket": 19827.83,
+        "inter_node": 12117.97
       }
     },
     "easybuild": {
       "osu_latency": {
-        "same_numa": 2.0,
-        "cross_socket": 2.8,
-        "inter_node": 3.5
+        "same_numa": 1.93,
+        "cross_socket": 3.77,
+        "inter_node": 4.63
       },
       "osu_bw": {
-        "same_numa": 10000,
-        "cross_socket": 8000,
-        "inter_node": 11500
+        "same_numa": 20062.85,
+        "cross_socket": 19718.98,
+        "inter_node": 12119.48
       }
     },
     "module": {
       "osu_latency": {
-        "same_numa": 2.0,
-        "cross_socket": 2.8,
-        "inter_node": 3.5
+        "same_numa": 1.94,
+        "cross_socket": 3.79,
+        "inter_node": 4.64
       },
       "osu_bw": {
-        "same_numa": 10000,
-        "cross_socket": 8000,
-        "inter_node": 11500
+        "same_numa": 19855.62,
+        "cross_socket": 19952.1,
+        "inter_node": 12115.35
       }
     }
   }
