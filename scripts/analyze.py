@@ -86,10 +86,12 @@ def plot(rows, outdir):
             plt.close(fig)
 
 
-def update_references(rows, path):
+def update_references(rows, path, system):
     with open(path) as fp:
         refs = json.load(fp)
     for part, src, bench, place, _, med, *_ in rows:
+        if system and part.split(':')[0] != system:
+            continue
         (refs.setdefault(part, {}).setdefault(src, {})
          .setdefault(bench, {}))[place] = round(med, 2)
     with open(path, 'w') as fp:
@@ -101,6 +103,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--perflogdir', default=os.path.join(ROOT, 'perflogs'))
     parser.add_argument('--update-references', action='store_true')
+    parser.add_argument('--system')
     args = parser.parse_args()
 
     rows = summarize(load(args.perflogdir))
@@ -110,7 +113,8 @@ def main():
     plot(rows, outdir)
     if args.update_references:
         update_references(rows,
-                          os.path.join(ROOT, 'checks', 'references.json'))
+                          os.path.join(ROOT, 'checks', 'references.json'),
+                          args.system)
     with open(os.path.join(ROOT, 'report', 'results.md')) as fp:
         print(fp.read())
 

@@ -32,6 +32,7 @@ checks/references.json          Reference values per system/source/benchmark/pla
 checks/easyconfigs/             Easyconfig used by the EasyBuild build
 scripts/topology.sh             Dumps the node topology with hwloc
 scripts/run.sh                  Runs the whole test suite on one cluster
+scripts/submit.sh               Submits one Slurm job that does everything on one cluster
 scripts/analyze.py              Builds tables, plots and reference values from perflogs
 report/REPORT.md                Performance analysis report
 perflogs/                       Performance logs produced by the runs
@@ -58,7 +59,24 @@ salloc -p interactive --qos debug -t 2:00:00
 source ~/venvs/reframe/bin/activate
 ```
 
-### 2. Inspect the topology
+### 2. Run everything with one command (recommended)
+
+From the access node, inside the repository:
+
+```bash
+./scripts/submit.sh aion 5
+./scripts/submit.sh iris 5
+```
+
+Each command submits one Slurm job that runs ReFrame and, in order: saves the
+topology, runs the whole test suite the given number of times, stores the
+medians as reference values for that cluster, runs the suite once more to
+verify it passes against the new references, and regenerates the table and
+plots. Progress is written to `submit-<cluster>-<jobid>.out`; follow it with
+`squeue --me` and `tail -f submit-aion-*.out`. The steps below do the same
+thing by hand.
+
+### 3. Inspect the topology
 
 ```bash
 ./scripts/topology.sh aion
@@ -67,7 +85,7 @@ source ~/venvs/reframe/bin/activate
 
 Outputs are stored in `report/topology/<cluster>.txt`.
 
-### 3. Run the tests
+### 4. Run the tests
 
 ```bash
 ./scripts/run.sh aion 5
@@ -93,7 +111,7 @@ Listing the tests without running them:
 reframe -C config/ulhpc.py --system aion:batch -c checks/osu.py -l
 ```
 
-### 4. Analyse and extract references
+### 5. Analyse and extract references
 
 ```bash
 python3 scripts/analyze.py --update-references
