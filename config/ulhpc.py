@@ -24,6 +24,7 @@ site_configuration = {
                     'scheduler': 'slurm',
                     'launcher': 'srun',
                     'access': ['--partition=batch', '--qos=normal'],
+                    'prepare_cmds': ['unset SLURM_TRES_PER_TASK SLURM_CPUS_PER_TASK'],
                     'environs': ['foss-2025a'],
                     'max_jobs': 8,
                 }
@@ -42,6 +43,7 @@ site_configuration = {
                     'launcher': 'srun',
                     'access': ['--partition=batch', '--qos=normal',
                                '--constraint=skylake'],
+                    'prepare_cmds': ['unset SLURM_TRES_PER_TASK SLURM_CPUS_PER_TASK'],
                     'environs': ['foss-2025a'],
                     'max_jobs': 8,
                 }

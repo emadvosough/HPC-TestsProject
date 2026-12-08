@@ -49,9 +49,14 @@ source ~/venvs/reframe/bin/activate
 pip install 'reframe-hpc~=4.7' matplotlib
 ```
 
-ReFrame runs on the access node and submits every build and benchmark as a
-Slurm job. If `module` is not available on the access node, run the commands
-below from an interactive job instead (`salloc -p interactive --qos debug -t 2:00:00`).
+The access nodes have no Lmod, which ReFrame needs, so run ReFrame from an
+interactive job. ReFrame submits every build and benchmark from there as a
+separate Slurm job:
+
+```bash
+salloc -p interactive --qos debug -t 2:00:00
+source ~/venvs/reframe/bin/activate
+```
 
 ### 2. Inspect the topology
 
