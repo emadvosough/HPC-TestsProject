@@ -137,7 +137,8 @@ class OSUBase(rfm.RunOnlyRegressionTest):
 
     @run_before('run')
     def set_binding(self):
-        self.job.launcher.options = [f'--cpu-bind=verbose,map_cpu:{self.cpu_map}']
+        self.job.launcher.options = ['--whole',
+                                     f'--cpu-bind=verbose,map_cpu:{self.cpu_map}']
 
     @run_after('setup')
     def set_reference(self):
