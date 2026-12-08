@@ -17,6 +17,7 @@ site_configuration = {
             'descr': 'ULHPC Aion cluster',
             'hostnames': [r'aion'],
             'modules_system': 'lmod',
+            'modules': ['env/testing/2025a'],
             'partitions': [
                 {
                     'name': 'batch',
@@ -35,6 +36,7 @@ site_configuration = {
             'descr': 'ULHPC Iris cluster',
             'hostnames': [r'iris'],
             'modules_system': 'lmod',
+            'modules': ['env/testing/2025a'],
             'partitions': [
                 {
                     'name': 'batch',
